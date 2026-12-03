@@ -93,7 +93,7 @@ For the photo itself: daylight or soft, even light, everyone's face visible, a r
 
 ## The first personalized CRISPR therapy
 
-Under the six steps in "How we make a cure" is a short paragraph on the first personalized CRISPR therapy, with its sources linked underneath. It is kept short on purpose: it says what the IGI and its partners did and that the work now continues for more children, and leaves out the patient's diagnosis, treatment dates and story. Both sentences come from the NEJM report (Musunuru et al. 2025), the Children's Hospital of Philadelphia and UC Berkeley News, so change them only with a source in hand.
+Under the six steps in "How we make a cure" are three cards on the first personalized CRISPR therapy, joined by arrows, with the sources linked underneath: the treatment, the paper, and the funding to bring the approach to more children. It is kept short on purpose: it says what the IGI and its partners did, and leaves out the patient's diagnosis, treatment dates and story. Every line comes from the NEJM report (Musunuru et al. 2025), the Children's Hospital of Philadelphia and UC Berkeley News, so change a line only with a source in hand.
 
 ## The link preview card
 

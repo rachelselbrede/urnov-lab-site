@@ -285,11 +285,26 @@ button{font:inherit;color:inherit}
 .pipe-detail .measure-box small{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
 .pipe-detail .measure-box p{color:var(--ink);font-weight:500}
 
-/* The worked example under the six steps: a short paragraph on the first case and its sources.
-   It names no patient and keeps to the lab's part, not the patient's story. */
+/* The worked example under the six steps: the first case as three milestones read left to right,
+   joined by arrows. It keeps to the work, not the patient: no name, diagnosis, dosing date or
+   outcome. On narrow screens the flow turns and runs top to bottom. */
 .first-cure{margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--rule)}
-.first-cure .section-head{margin-bottom:0}
+.first-cure .section-head{margin-bottom:clamp(24px,3vw,36px)}
 .first-cure h3{font-size:clamp(24px,2.6vw,30px)}
+.flow{--gap:clamp(18px,1.8vw,24px);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.flow li{position:relative;background:var(--paper);border:1.5px solid var(--rule);border-top:4px solid var(--base-c);border-radius:var(--radius);padding:14px 14px 16px}
+.flow li:last-child{border-top-color:var(--gold)}
+/* The arrow into the next step: a short line with a head, sitting in the gap */
+.flow li:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(var(--gap) * -1 + 6px);width:calc(var(--gap) - 12px);height:2px;background:var(--base-c)}
+.flow li:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 5px);right:calc(var(--gap) * -1 + 4px);border-style:solid;border-width:6px 0 6px 8px;border-color:transparent transparent transparent var(--base-c)}
+.flow .when{display:block;font-size:13.5px;font-weight:600;color:var(--link);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.flow h4{font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.25;margin:0 0 6px}
+.flow p{font-size:14.5px;line-height:1.5;color:var(--ink-2);margin:0}
+@media (max-width:900px){
+  .flow{--gap:28px;grid-template-columns:1fr;max-width:520px}
+  .flow li:not(:last-child)::after{top:auto;bottom:calc(var(--gap) * -1 + 6px);right:auto;left:28px;width:2px;height:calc(var(--gap) - 12px)}
+  .flow li:not(:last-child)::before{top:auto;bottom:calc(var(--gap) * -1 + 4px);right:auto;left:23px;border-width:8px 6px 0 6px;border-color:var(--base-c) transparent transparent transparent}
+}
 .timeline-note{font-size:14px;color:var(--muted);margin:14px 0 0;max-width:72ch}
 .timeline-note a{color:inherit}
 
@@ -585,14 +600,30 @@ footer a{color:#fff}
       </div>
     </div>
 
-    <!-- Kept short on purpose: the lab's part in the first case, not the patient's story. Both
-         sentences come from the NEJM report (Musunuru et al. 2025), the Children's Hospital of
-         Philadelphia and UC Berkeley News. Change them only with a source in hand. -->
+    <!-- Kept short on purpose: the work on the first case, not the patient's story. Every line
+         comes from the NEJM report (Musunuru et al. 2025), the Children's Hospital of
+         Philadelphia and UC Berkeley News. Change a line only with a source in hand. -->
     <div class="first-cure">
       <div class="section-head">
         <h3>The first personalized CRISPR therapy</h3>
-        <p>In 2025, physicians at the Children's Hospital of Philadelphia and Penn Medicine, working with the IGI and industry partners, treated an infant with a CRISPR therapy designed for that one child. The Chan Zuckerberg Initiative now funds the Center for Pediatric CRISPR Cures to bring this approach to more children.</p>
       </div>
+      <ol class="flow">
+        <li>
+          <time class="when" datetime="2025">2025</time>
+          <h4>Designed for one child</h4>
+          <p>Physicians at the Children's Hospital of Philadelphia and Penn Medicine, working with the IGI and industry partners, treat an infant with a CRISPR therapy designed for that one child.</p>
+        </li>
+        <li>
+          <time class="when" datetime="2025-05">May 2025</time>
+          <h4>Published</h4>
+          <p>The work is reported in <cite>The New England Journal of Medicine</cite>.</p>
+        </li>
+        <li>
+          <time class="when" datetime="2025-07">July 2025</time>
+          <h4>Next children</h4>
+          <p>The Chan Zuckerberg Initiative funds the Center for Pediatric CRISPR Cures to bring this approach to more children.</p>
+        </li>
+      </ol>
       <p class="timeline-note">Sources: Musunuru <em>et al.</em>, <cite>N Engl J Med</cite> 2025, <a href="https://doi.org/10.1056/NEJMoa2504747">doi:10.1056/NEJMoa2504747</a>; <a href="https://www.chop.edu/news/worlds-first-patient-treated-personalized-crispr-gene-editing-therapy-childrens-hospital-philadelphia">Children's Hospital of Philadelphia</a>.</p>
     </div>
   </div>
