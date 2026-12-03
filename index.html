@@ -374,9 +374,6 @@ button{font:inherit;color:inherit}
 .pubs .title{font-weight:600;font-size:17px;line-height:1.35;color:var(--ink);text-decoration:none}
 .pubs .title:hover{color:var(--link);text-decoration:underline}
 .pubs .meta{font-size:14.5px;color:var(--muted);margin:6px 0 0}
-.pubs-note{font-size:14.5px;color:var(--muted);margin:14px 0 0}
-/* The status line spans the whole row; without this it is squeezed into the 72px year column */
-.pubs li.pubs-status{display:block;padding:28px 0;color:var(--ink-2);font-size:15.5px}
 .pub-more{margin-top:24px}
 
 /* News */
@@ -797,9 +794,19 @@ footer a{color:#fff}
     <div class="section-head">
       <h2>Publications</h2>
     </div>
-    <ul class="pubs" id="pubs"></ul>
-    <noscript><p class="pubs-note">This list is pulled live from Europe PMC and needs JavaScript. The full list is on PubMed below.</p></noscript>
-    <p class="pubs-note" id="pubs-note" hidden></p>
+    <!-- These eight are written in so the section shows at once, even when Europe PMC is slow or
+         down. The script swaps in the live list, newer papers included, once Europe PMC answers,
+         so they only need updating by hand if they fall far behind. -->
+    <ul class="pubs" id="pubs">
+      <li><span class="year">2026</span><div><a class="title" href="https://doi.org/10.1038/d41586-026-01243-y">Personalized CRISPR therapies could soon reach thousands - here's how</a><p class="meta"><strong>Urnov FD</strong>, Kassim SH. Nature.</p></div></li>
+      <li><span class="year">2026</span><div><a class="title" href="https://doi.org/10.1016/j.ymthe.2025.12.032">Response to the FDA's proposed pathway for individualized genetic therapies</a><p class="meta">Yu TW, Vitarello J, Musunuru K, Ahrens-Nicklas RC, Liu DR, et al. Mol Ther.</p></div></li>
+      <li><span class="year">2026</span><div><a class="title" href="https://doi.org/10.1016/j.ymthe.2025.12.004">Gene-corrected regulatory T cell therapy for IL2RA deficiency</a><p class="meta">Ha AS, Kalter N, Rosenberg M, Acevedo LA, Liang B, et al. Mol Ther.</p></div></li>
+      <li><span class="year">2025</span><div><a class="title" href="https://doi.org/10.1038/s41587-025-02744-3">Platform solutions for commercial challenges to expanding patient access and making gene editing sustainable</a><p class="meta">Kassim SH, <strong>Urnov F</strong>, Musunuru K, Lee A, Barrera L, et al. Nat Biotechnol.</p></div></li>
+      <li><span class="year">2025</span><div><a class="title" href="https://doi.org/10.1016/j.jcyt.2025.06.010">Advancing gene-editing platforms to improve the viability of rare-disease therapeutics: key insights from a 2024 Scientific Exchange hosted by ARM, ISCT, and Danaher</a><p class="meta"><strong>Urnov F</strong>, Kassim S, Musunuru K, Liu D, Lee A, et al. Cytotherapy.</p></div></li>
+      <li><span class="year">2025</span><div><a class="title" href="https://doi.org/10.1056/nejmoa2504747">Patient-Specific In Vivo Gene Editing to Treat a Rare Genetic Disease</a><p class="meta">Musunuru K, Grandinette SA, Wang X, Hudson TR, Briseno K, et al. N Engl J Med.</p></div></li>
+      <li><span class="year">2024</span><div><a class="title" href="https://doi.org/10.1089/crispr.2024.0082">Give Cas a Chance: An Actionable Path to a Platform for CRISPR Cures</a><p class="meta"><strong>Urnov FD</strong>. CRISPR J.</p></div></li>
+      <li><span class="year">2024</span><div><a class="title" href="https://doi.org/10.1038/s41586-024-07800-7">A roadmap for affordable genetic medicines</a><p class="meta">Kliegman M, Zaghlula M, Abrahamson S, Esensten JH, Wilson RC, et al. Nature.</p></div></li>
+    </ul>
     <p class="pub-more"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Urnov+FD%5BAuthor%5D&amp;sort=date">See all publications on PubMed</a></p>
   </div>
 </section>
@@ -1211,10 +1218,9 @@ footer a{color:#fff}
 
   /* Publications, live from Europe PMC, with a cached copy so an outage never blanks the section */
   var pubsEl = document.getElementById('pubs');
-  var pubsNote = document.getElementById('pubs-note');
   var PUBS_KEY = 'urnov-pubs-v3';               /* bump when the filter changes, so a cached older list is not reused */
   var PUBS_TTL = 86400000;                       /* re-check once a day, serve from cache in between */
-  var PUBS_TIMEOUT = 8000;
+  var PUBS_TIMEOUT = 30000;                      /* Europe PMC can take 20 seconds; the written-in list is up meanwhile */
   var query = '(AUTH:"Urnov F" OR AUTH:"Urnov FD") AND FIRST_PDATE:[2020-01-01 TO 2035-12-31] AND SRC:MED';
   /* The author query also matches interviews he took part in, which Europe PMC tags by type.
      Those are not papers, so they stay out of the list. Editorials, comments and letters are his
@@ -1250,19 +1256,6 @@ footer a{color:#fff}
       authors: it.authorString || '',
       journal: it.journalTitle || ''
     };
-  }
-  function pubsSetNote(msg){
-    if (!pubsNote) return;
-    pubsNote.textContent = msg || '';
-    pubsNote.hidden = !msg;
-  }
-  /* The PubMed link directly below the list covers the failure cases, so this stays a plain line */
-  function pubsStatus(msg){
-    pubsEl.textContent = '';
-    var li = document.createElement('li');
-    li.className = 'pubs-status';
-    li.textContent = msg;
-    pubsEl.appendChild(li);
   }
   function renderPubs(items){
     pubsEl.textContent = '';
@@ -1323,25 +1316,18 @@ footer a{color:#fff}
   }
 
   (function(){
+    /* Without a cached copy, the list written into the page stays up until Europe PMC answers.
+       If it never does, that list (or the cached one) simply stays. */
     var cached = readCache();
     if (cached) renderPubs(cached.items);
-    else pubsStatus('Loading recent papers.');
-
-    if (!window.fetch){
-      if (!cached) pubsStatus('This list loads from Europe PMC, which this browser cannot reach.');
-      return;
-    }
+    if (!window.fetch) return;
     /* A cache younger than the TTL is good enough; skip the request entirely */
     if (cached && (Date.now() - cached.at) < PUBS_TTL) return;
 
     loadPubs().then(function(items){
       renderPubs(items);
       writeCache(items);
-      pubsSetNote('');
-    }).catch(function(){
-      if (cached) pubsSetNote('Europe PMC did not answer, so this is the last list we loaded.');
-      else pubsStatus('The live list from Europe PMC is not loading right now. The full list is on PubMed below.');
-    });
+    }).catch(function(){});
   })();
 })();
 </script>
