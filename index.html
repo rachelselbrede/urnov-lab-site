@@ -801,25 +801,24 @@ footer a{color:#fff}
     <div class="section-head">
       <h2>News</h2>
     </div>
-    <!-- These three cards are the fallback. news.json, refreshed once a day by
-         .github/workflows/news.yml with the latest IGI stories that mention the lab, replaces
-         them whenever it is there and has something in it. Edit these by hand only if the
-         automatic refresh is switched off. -->
+    <!-- Picked by hand: stories about the lab's own work or about Fyodor, not the many IGI
+         stories that mention him in passing. Newest first, three of them. To add one, copy a
+         card to the top, change the date, title, link and sentence, and delete the last card. -->
     <div class="news-grid">
       <article>
-        <time datetime="2025-05">May 2025</time>
-        <h3><a href="https://innovativegenomics.org/news/first-patient-treated-with-on-demand-crispr-therapy/">First patient treated with a personalized CRISPR therapy, developed in six months</a></h3>
-        <p>An IGI team including Fyodor Urnov co-developed the therapy with Children's Hospital of Philadelphia, Penn Medicine, and Danaher.</p>
+        <time datetime="2026-07">July 2026</time>
+        <h3><a href="https://innovativegenomics.org/news/arpa-h-thrive-gene-editing-therapies-immune-diseases-in-children/">ARPA-H funds an IGI-led team to develop affordable gene-editing therapies for rare immune diseases</a></h3>
+        <p>Up to $27.7 million for AEGIS, a project including Fyodor Urnov that aims to treat ten children with inborn errors of immunity within five years.</p>
+      </article>
+      <article>
+        <time datetime="2026-05">May 2026</time>
+        <h3><a href="https://innovativegenomics.org/news/asgct-catalyst-award-2026/">Gene editing innovators receive the 2026 ASGCT Catalyst Award</a></h3>
+        <p>Fyodor Urnov shares the American Society of Gene &amp; Cell Therapy's award with colleagues at CHOP, Penn Medicine and Danaher, for speeding cell and gene therapies from the lab to the clinic.</p>
       </article>
       <article>
         <time datetime="2025-07">July 2025</time>
         <h3><a href="https://innovativegenomics.org/news/czi-igi-new-center-pediatric-crispr-cures/">CZI and IGI launch the Center for Pediatric CRISPR Cures</a></h3>
         <p>A $20 million grant funds on-demand cures for children with severe immune and metabolic diseases, with Fyodor Urnov as director.</p>
-      </article>
-      <article>
-        <time datetime="2026">2026</time>
-        <h3><a href="https://innovativegenomics.org/news/crispr-clinical-trials-2026/">CRISPR clinical trials, a 2026 update</a></h3>
-        <p>The IGI's yearly review of where CRISPR medicines stand, including the platform trials that grew out of the first on-demand therapy.</p>
       </article>
     </div>
     <p class="news-more"><a href="https://innovativegenomics.org/news/">More news from the IGI</a></p>
@@ -1123,51 +1122,6 @@ footer a{color:#fff}
     });
   })();
 
-  /* News: the three cards in the markup are the fallback. news.json, kept current by the
-     Refresh news workflow, replaces them when it is there and has stories in it. Anything
-     going wrong, from a missing file to a bad entry, leaves the cards exactly as written. */
-  (function(){
-    var grid = document.querySelector('.news-grid');
-    if (!grid || !window.fetch) return;
-    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
-      'September', 'October', 'November', 'December'];
-    function card(it){
-      var art = document.createElement('article');
-      var m = /^(\d{4})-(\d{2})/.exec(it.date || '');
-      if (m){
-        var time = document.createElement('time');
-        time.dateTime = m[1] + '-' + m[2];
-        time.textContent = MONTHS[Number(m[2]) - 1] + ' ' + m[1];
-        art.appendChild(time);
-      }
-      var h = document.createElement('h3');
-      var a = document.createElement('a');
-      a.href = it.url;
-      a.textContent = it.title;
-      h.appendChild(a);
-      art.appendChild(h);
-      if (it.summary){
-        var p = document.createElement('p');
-        p.textContent = it.summary;
-        art.appendChild(p);
-      }
-      return art;
-    }
-    fetch('news.json')
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(data){
-        var items = ((data && data.items) || []).filter(function(it){
-          return it && typeof it.title === 'string' && /^https:\/\//.test(it.url || '');
-        }).slice(0, 3);
-        if (!items.length) return;
-        var frag = document.createDocumentFragment();
-        items.forEach(function(it){ frag.appendChild(card(it)); });
-        grid.textContent = '';
-        grid.appendChild(frag);
-      })
-      .catch(function(){});
-  })();
-
   /* Watch: swap a poster for the YouTube player on click, one at a time */
   (function(){
     var grid = document.getElementById('videos');
@@ -1238,14 +1192,17 @@ footer a{color:#fff}
   /* Publications, live from Europe PMC, with a cached copy so an outage never blanks the section */
   var pubsEl = document.getElementById('pubs');
   var pubsNote = document.getElementById('pubs-note');
-  var PUBS_KEY = 'urnov-pubs-v2';               /* bump when the filter changes, so a cached v1 list is not reused */
+  var PUBS_KEY = 'urnov-pubs-v3';               /* bump when the filter changes, so a cached older list is not reused */
   var PUBS_TTL = 86400000;                       /* re-check once a day, serve from cache in between */
   var PUBS_TIMEOUT = 8000;
   var query = '(AUTH:"Urnov F" OR AUTH:"Urnov FD") AND FIRST_PDATE:[2020-01-01 TO 2035-12-31] AND SRC:MED';
-  /* The author query also matches news pieces and interviews he took part in, which Europe PMC
-     tags by type. Those are not papers, so they stay out of the list. Editorials, comments and
-     letters are his own writing and stay in. */
-  var PUBS_SKIP = ['erratum', 'correction', 'retract', 'news', 'interview'];
+  /* The author query also matches interviews he took part in, which Europe PMC tags by type.
+     Those are not papers, so they stay out of the list. Editorials, comments and letters are his
+     own writing and stay in. */
+  var PUBS_SKIP = ['erratum', 'correction', 'retract', 'interview'];
+  /* Only the lab's subject, judged on the title: this leaves out his COVID testing papers and
+     consortium papers on other subjects. */
+  var PUBS_TOPIC = /crispr|cas9|genome[- ]edit|gene[- ]edit|editor|gene[- ]correct|gene therap|genetic (therap|medicine)|rare[- ]disease/i;
   var url = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=' + encodeURIComponent(query) + '&format=json&pageSize=40&resultType=lite';
 
   function authorLine(str){
@@ -1332,7 +1289,11 @@ footer a{color:#fff}
         var list = (data.resultList && data.resultList.result) || [];
         list = list.filter(function(it){
           var t = (it.pubType || '').toLowerCase();
-          return !PUBS_SKIP.some(function(w){ return t.indexOf(w) !== -1; });
+          if (PUBS_SKIP.some(function(w){ return t.indexOf(w) !== -1; })) return false;
+          /* Europe PMC files some of his own Comment pieces as news. Keep those; drop news
+             pieces he only appears in, such as panel round-ups. */
+          if (t.indexOf('news') !== -1 && !/^Urnov/.test(it.authorString || '')) return false;
+          return PUBS_TOPIC.test(it.title || '');
         });
         list.sort(function(a, b){ return (b.firstPublicationDate || '').localeCompare(a.firstPublicationDate || ''); });
         if (!list.length) throw new Error('no results');

@@ -8,10 +8,9 @@ index.html        the whole site: markup, styles and scripts in one file
 social/           the link preview card (PNG) and the HTML it is rendered from
 logos/            partner wordmarks
 photos/           the group photo and the headshots (empty until the lab sends them)
-news.json         the latest IGI stories about the lab, written by the news workflow
 icons/            the browser tab and home screen icons: the site's U, drawn as a path
-scripts/          fetch-news.mjs, which finds those stories, and check-domain.mjs, which checks the lab's domain before the site moves to it
-.github/          two workflows: the news refresh, once a day, and the one-time switch to www.urlab.bio
+scripts/          check-domain.mjs, which checks the lab's domain before the site moves to it
+.github/          the workflow for the one-time switch to www.urlab.bio
 robots.txt        points crawlers at the sitemap
 sitemap.xml       the one page
 .nojekyll         tells GitHub Pages to serve the files as they are
@@ -114,15 +113,15 @@ The card is entirely type, with no IGI or partner marks on it, so it does not ne
 
 ## What updates itself
 
-The Publications section pulls recent papers from Europe PMC in the browser (author query on Urnov F / Urnov FD, 2020 onward, PubMed records only, newest first, eight shown), skipping news pieces, interviews and errata by publication type. Nobody has to maintain it. Adjust the query or the skip list in the `<script>` block at the bottom for a different date range, count or filter. If you change the filter, also bump `PUBS_KEY`, or visitors keep the old cached list for a day.
+The Publications section pulls recent papers from Europe PMC in the browser (author query on Urnov F / Urnov FD, 2020 onward, PubMed records only, newest first, eight shown). It keeps only papers on the lab's subject, matched on the title by `PUBS_TOPIC`: CRISPR, Cas9, genome or gene editing, editors, gene correction, gene and genetic therapies, genetic medicines and rare disease. That leaves out the COVID testing papers and consortium papers on other subjects. It also skips interviews and errata, and news items unless Fyodor is the first author, because Europe PMC files some of his own Comment pieces as news. Nobody has to maintain it. Adjust the query, `PUBS_TOPIC` or the skip list in the `<script>` block at the bottom for a different date range, count or filter. If you change the filter, also bump `PUBS_KEY`, or visitors keep the old cached list for a day.
 
 A successful result is kept in the visitor's browser and reused for a day, so most visits do not call the API at all, and a Europe PMC outage leaves the last known list on the page rather than an empty section. A first-time visitor during an outage gets one line pointing at the PubMed link below.
 
-The News section refreshes itself once a day. The "Refresh news" workflow in `.github/workflows/news.yml` runs `scripts/fetch-news.mjs`, which asks the IGI website for stories that mention the lab, writes the newest six to `news.json`, and commits the file when something changed. GitHub Pages redeploys on its own after that commit. The page shows the first three, and falls back to the three cards written into `index.html` if `news.json` is missing or empty. The "More news from the IGI" link under the cards covers everything else.
+## News
 
-What counts as "about the lab" is the `TERMS` list at the top of the script: Urnov, CRISPR Cures Core, Pediatric CRISPR Cures, Beacon for CRISPR Cures, and CPS1. A story is kept when its title or text contains any of them. Add or remove lines there to widen or narrow the net, and keep them specific: the IGI describes its whole mission as "CRISPR cures", so that phrase alone matches nearly every story on the site. Each run's log in the Actions tab shows which term every kept story matched and the sentence around it, which is the place to look when a story seems out of place.
+The three News cards are written into `index.html` by hand: the newest IGI stories about the lab's own work or about Fyodor, not the many IGI stories that mention him in passing. To add one, copy a card to the top, change the date, title, link and sentence, and delete the last card. The "More news from the IGI" link under the cards covers everything else.
 
-To refresh by hand, open the repo's Actions tab, pick "Refresh news" on the left, and press "Run workflow". It also runs on its own whenever the script or the workflow file changes, so a new search term shows its effect within a minute of being committed. Two things worth knowing. GitHub switches off scheduled workflows in a public repo that has had no commits for 60 days, so the workflow looks after that itself: when the last commit is 45 days old it leaves a one-line commit (the date in `.github/last-check`), which resets the clock. Nobody has to touch the repo to keep it running. And a run fails, with an email, only when the IGI website could not be reached at all; a day with no new stories is a normal, quiet run.
+The section used to refresh itself from the IGI website once a day. That stopped in October 2026, when the IGI site started answering automated requests with a Cloudflare challenge, and the automatic search also kept picking up stories that mention Fyodor only once. The workflow and its script were removed. They are in the git history if the IGI ever offers a feed the site can read.
 
 ## Moving to www.urlab.bio
 

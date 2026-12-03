@@ -7,8 +7,9 @@ A single static page (`index.html`) served by GitHub Pages from `main`. No build
   on its own within a minute or two.
 - Verify before pushing: serve the folder locally and load `index.html` in a headless browser,
   checking the section you changed. The README explains every self-updating part.
-- `news.json` is written by the "Refresh news" workflow. Do not edit it by hand; change the
-  `TERMS` list in `scripts/fetch-news.mjs` instead.
+- The News cards are picked by hand in `index.html`: only stories about the lab's own work or
+  about Fyodor. The IGI website blocks automated requests, so do not add a script that fetches
+  from it.
 - Keep the writing style of the page and README: plain sentences, no em dashes.
 - Keep the look plain and editorial so it never reads as generated: real photos lead, no
   scroll gimmicks, glows, tickers or monospace decoration, one small corner radius (`--radius`).
