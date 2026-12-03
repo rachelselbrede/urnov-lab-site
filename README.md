@@ -91,9 +91,9 @@ The photo has no caption; the lab's name and the UC Berkeley logo sit over its l
 
 For the photo itself: daylight or soft, even light, everyone's face visible, a real place (the lab, the IGI atrium, the courtyard) rather than a plain wall, and no wide-angle lens close in, which stretches the people at the edges. A photo of the lab at work, taken by someone who knows the space, beats a posed lineup if nobody can get everyone together.
 
-## The first-cure timeline
+## The first personalized CRISPR therapy
 
-Under the six steps in "How we make a cure" is a dated account of the first personalized CRISPR therapy, from August 2024 to July 2025. Every date and role in it comes from the NEJM report (Musunuru et al. 2025), UC Berkeley News and the Children's Hospital of Philadelphia, and the sources are linked under the list. The IGI's part was the safety and efficacy testing, and the entry says exactly that. It is the one place on the page where the lab's claims are checkable to the month, so change an entry only with a source in hand.
+Under the six steps in "How we make a cure" is a short paragraph on the first personalized CRISPR therapy, with its sources linked underneath. It is kept short on purpose: it says what the IGI and its partners did and that the work now continues for more children, and leaves out the patient's diagnosis, treatment dates and story. Both sentences come from the NEJM report (Musunuru et al. 2025), the Children's Hospital of Philadelphia and UC Berkeley News, so change them only with a source in hand.
 
 ## The link preview card
 
