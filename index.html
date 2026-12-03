@@ -348,6 +348,15 @@ button{font:inherit;color:inherit}
 .person.pi .name{font-size:22px}
 .person.pi .role{font-size:15.5px}
 .person .bio{font-size:15.5px;color:var(--ink-2);margin:6px 0 0;max-width:56ch}
+/* On the roster a bio is a short blurb laid over the portrait, shown on hover, on a tap and on Tab
+   (the script makes those cards focusable). It is only faded out, never removed, so a screen reader
+   still hears it after the name and role. A long one scrolls inside the frame. */
+.people-grid .person{position:relative}
+.people-grid .bio{position:absolute;top:0;left:0;right:0;aspect-ratio:4/5;margin:0;max-width:none;
+  padding:12px 14px;overflow:auto;border-radius:2px;background:rgba(41,45,57,.94);color:#fff;
+  font-size:13.5px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .15s ease}
+.people-grid .person:hover .bio,.people-grid .person:focus-within .bio{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.people-grid .bio{transition:none}}
 
 /* Publications */
 .pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
@@ -643,7 +652,10 @@ footer a{color:#fff}
          To add someone, copy a card, change the name, role and photo filename, and save
          their headshot in photos/. The grid just keeps adding rows, so add or delete <li>
          elements freely. To break the roster into groups, close the <ul>, add an
-         <h3>, and open another one. The lab group photo lives at the top of the page. -->
+         <h3>, and open another one. The lab group photo lives at the top of the page.
+
+         A <p class="bio"> after the role becomes a short blurb laid over that person's portrait,
+         shown on hover, on a tap and on Tab. Keep it to two or three sentences. -->
     <div class="person pi" data-photo="photos/fyodor-urnov.jpg" data-focus="69% 40%">
       <div class="portrait"></div>
       <div class="person-text">
@@ -697,6 +709,44 @@ footer a{color:#fff}
         <div class="portrait"></div>
         <h3 class="name">Rachel Selbrede</h3>
         <p class="role">Research Associate</p>
+      </li>
+      <!-- Placeholders: fill in the name, title and bio, add data-photo once there is a headshot,
+           and delete any cards left over. -->
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
     </ul>
   </div>
@@ -1014,6 +1064,8 @@ footer a{color:#fff}
         portrait.className = 'portrait';
         person.insertBefore(portrait, person.firstChild);
       }
+      /* A roster bio shows on hover or focus, so a tap or Tab needs the card to be focusable */
+      if (person.closest('.people-grid') && person.querySelector('.bio')) person.tabIndex = 0;
       if (portrait.querySelector('img')){            /* a photo placed by hand wins outright */
         portrait.classList.add('has-photo');
         return;
