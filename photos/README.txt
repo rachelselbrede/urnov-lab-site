@@ -1,9 +1,14 @@
-Photos for the site. Fyodor and eight team headshots are in; lab-group.jpg is still to come.
+Photos for the site. Fyodor and eight team headshots are in; lab-group.jpg is still to come,
+and campanile.jpg stands in for it until then.
 
   lab-group.jpg       the lab group photo. Landscape, at least 2400 px wide.
                       It is the first thing on the page: it fills the window with
                       "Urnov Lab" over its lower left, and is cropped to 4:5 on a
-                      phone. Drawn silhouettes hold the space until it exists.
+                      phone. campanile.jpg holds the space until it exists.
+
+  campanile.jpg       the stand-in: "Sather Tower" by Graham, Wikimedia Commons,
+                      CC BY-SA 2.0, resized to 2400 px wide. The page credits it
+                      while it shows. Delete it once lab-group.jpg is in, if you like.
 
   fyodor-urnov.jpg    the PI portrait. Portrait orientation, 4:5, about 600 px wide.
                       index.html already points at this filename, so the portrait

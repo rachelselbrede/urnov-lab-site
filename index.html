@@ -212,6 +212,9 @@ button{font:inherit;color:inherit}
 .group-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease}
 .group-photo.has-photo .group-frame{background-image:none}
 .group-photo.has-photo .group-frame>img{opacity:1}
+/* Credit for the stand-in campus photo, small in the bottom right corner, over the dark gradient */
+.photo-credit{position:absolute;right:12px;bottom:10px;z-index:2;margin:0;font-size:11.5px;color:rgba(255,255,255,.8)}
+.photo-credit a{color:inherit}
 /* On a phone a full-height frame would cut a group photo down to the middle few people, so the
    frame there is 4:5 and the crop keeps the middle of the group. */
 @media (max-width:640px){
@@ -509,9 +512,14 @@ footer a{color:#fff}
        finds out whether it exists, so a 404 for it is expected until someone adds it.
        data-focus steers the crop the same way it does on a headshot: "50% 30%" keeps the
        point halfway across and 30% down in view. Leave it at centre unless heads get cut. -->
-  <figure class="group-photo" data-focus="50% 40%">
+  <!-- Until then, photos/campanile.jpg stands in, with its own crop, alt text and credit. -->
+  <figure class="group-photo" data-focus="50% 40%"
+          data-fallback="photos/campanile.jpg" data-fallback-focus="72% 50%"
+          data-fallback-alt="Sather Tower, the Campanile, against a deep blue sky on the UC Berkeley campus">
     <div class="group-frame">
       <img src="photos/lab-group.jpg" alt="The Urnov Lab group at the Innovative Genomics Institute" width="2400" height="1000" decoding="async" fetchpriority="high">
+      <!-- The photo's license (CC BY-SA 2.0) asks for this credit wherever it is shown -->
+      <p class="photo-credit" hidden>Photo: <a href="https://commons.wikimedia.org/wiki/File:Sather_Tower_(20082086280).jpg">Graham</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
       <div class="wrap hero-title">
         <h1>Urnov Lab</h1>
         <a class="hero-uni" href="https://www.berkeley.edu/"><img src="logos/berkeley-lockup.svg" alt="UC Berkeley, University of California" width="215" height="68"></a>
@@ -966,18 +974,30 @@ footer a{color:#fff}
 
   /* Group photo: the frame and its drawn placeholder are always there, so the space is held from
      the first visit. The photo fades in over the placeholder once photos/lab-group.jpg has really
-     loaded. Until someone adds the file the request 404s and the placeholder stays, which is the
-     detection mechanism rather than a fault. */
+     loaded. Until someone adds the file the request 404s, which is the detection mechanism rather
+     than a fault, and the campus photo named in data-fallback takes its place, with its credit.
+     If that one fails too, the image goes and the placeholder stays. */
   (function(){
     var fig = document.querySelector('.group-photo');
     var photo = fig && fig.querySelector('img');
     if (!photo) return;
     var focus = fig.getAttribute('data-focus');
     if (focus) photo.style.objectPosition = focus;
-    function show(){ fig.classList.add('has-photo'); }
-    function drop(){ photo.remove(); }
-    if (photo.complete) { if (photo.naturalWidth > 0) show(); else drop(); }
-    else { photo.addEventListener('load', show); photo.addEventListener('error', drop); }
+    var stand = fig.getAttribute('data-fallback');
+    var credit = fig.querySelector('.photo-credit');
+    function show(){
+      fig.classList.add('has-photo');
+      if (credit) credit.hidden = photo.getAttribute('src') !== stand;
+    }
+    function fallback(){
+      if (!stand || photo.getAttribute('src') === stand){ photo.remove(); return; }
+      photo.alt = fig.getAttribute('data-fallback-alt') || '';
+      photo.style.objectPosition = fig.getAttribute('data-fallback-focus') || '';
+      photo.src = stand;
+    }
+    photo.addEventListener('load', show);
+    photo.addEventListener('error', fallback);
+    if (photo.complete){ if (photo.naturalWidth > 0) show(); else fallback(); }
   })();
 
   /* Nav scroll-spy: mark whichever section is currently under the header */
