@@ -357,6 +357,13 @@ button{font:inherit;color:inherit}
   font-size:13.5px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .15s ease}
 .people-grid .person:hover .bio,.people-grid .person:focus-within .bio{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.people-grid .bio{transition:none}}
+/* A phone has no hover to discover the bio by, so cards with one say so under the role.
+   [tabindex] is set by the script on exactly those cards. Hidden from screen readers, which
+   read the bio anyway. */
+@media (hover:none){
+  .people-grid .person[tabindex]::after{content:"Tap for bio";content:"Tap for bio" / "";
+    font-size:13px;color:var(--link);margin-top:-4px}
+}
 
 /* Publications */
 .pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
@@ -669,49 +676,88 @@ footer a{color:#fff}
         <div class="portrait"></div>
         <h3 class="name">Viviana Salinas-Rios</h3>
         <p class="role">Director of CRISPR Cures Technology Core</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/jeff-hussmann.jpg">
         <div class="portrait"></div>
         <h3 class="name">Jeff Hussmann</h3>
         <p class="role">Head of Computation</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/lauren-testa.jpg">
         <div class="portrait"></div>
         <h3 class="name">Lauren Testa</h3>
         <p class="role">Nonclinical Lead, Inborn Errors of Metabolism Program</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/james-hahn.jpg">
         <div class="portrait"></div>
         <h3 class="name">James Hahn</h3>
         <p class="role">Research Associate</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/ilana-burg.jpg">
         <div class="portrait"></div>
         <h3 class="name">Ilana Burg</h3>
         <p class="role">Research Associate</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/sophie-barimo.jpg">
         <div class="portrait"></div>
         <h3 class="name">Sophie Barimo</h3>
         <p class="role">Research Associate</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/alex-mulcahy.jpg">
         <div class="portrait"></div>
         <h3 class="name">Alex Mulcahy</h3>
         <p class="role">Director of Cell Biology</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/kevin-briseno.jpg">
         <div class="portrait"></div>
         <h3 class="name">Kevin Briseno</h3>
         <p class="role">Research Associate</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <li class="person" data-photo="photos/rachel-selbrede.jpg">
         <div class="portrait"></div>
         <h3 class="name">Rachel Selbrede</h3>
         <p class="role">Research Associate</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
       </li>
       <!-- Placeholders: fill in the name, title and bio, add data-photo once there is a headshot,
            and delete any cards left over. -->
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
+      <li class="person">
+        <div class="portrait"></div>
+        <h3 class="name">Name</h3>
+        <p class="role">Title</p>
+        <p class="bio">Two or three sentences about this person: what they work on, and what they did before joining the lab.</p>
+      </li>
       <li class="person">
         <div class="portrait"></div>
         <h3 class="name">Name</h3>

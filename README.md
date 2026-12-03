@@ -53,9 +53,9 @@ The PI card sits on its own above the roster, because it carries a bio and a wid
 
 Copy it, change the two lines of text, done. Until a photo is named, the frame shows a silhouette placeholder drawn by the CSS, so a card without its headshot yet still looks deliberate. The order on the page is the order of the `<li>` elements.
 
-To give someone a short blurb, add a `<p class="bio">` after the role. On the roster it is hidden until a visitor hovers over the card, taps it, or tabs to it, and then it appears over the portrait. Keep it to two or three sentences: a longer one scrolls inside the frame, which is small on a phone. Screen readers read it after the role either way. On the PI card the bio is always shown.
+To give someone a short blurb, add a `<p class="bio">` after the role. On the roster it is hidden until a visitor hovers over the card, taps it, or tabs to it, and then it appears over the portrait. Keep it to two or three sentences: a longer one scrolls inside the frame, which is small on a phone. Screen readers read it after the role either way. On a phone, where there is no hover, a card with a bio says "Tap for bio" under the role. On the PI card the bio is always shown.
 
-The cards at the end of the roster that say Name and Title are placeholders. Fill in the name, title and bio, add `data-photo` once there is a headshot, and delete any left over.
+Every card on the roster has a bio line waiting, with the same stand-in sentence. Replace it with the real two or three sentences, or delete the line to leave that card without a blurb. The cards at the end of the roster that say Name and Title are placeholders. Fill in the name, title and bio, add `data-photo` once there is a headshot, and delete any left over.
 
 The grid keeps adding rows as you add `<li>` elements, so add or remove people without touching any CSS.
 
